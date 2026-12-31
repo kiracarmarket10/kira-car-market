@@ -132,8 +132,9 @@
           </div>
         </div>
         <div class="form-group">
-          <label>የፎቶ ሊንክ (አማራጭ)</label>
-          <input type="url" id="carImage" placeholder="https://...">
+         <label for="carImageFile">የመኪና ፎቶ ይምረጡ</label>
+<input type="file" id="carImageFile" accept="image/*" />
+<img id="carImagePreview" alt="ቅድመ እይታ" style="display:none; max-width:100%; border-radius:8px; margin-top:8px;" />
         </div>
         <button type="submit" class="btn btn-primary full-width">መኪናውን መዝግብ</button>
       </form>
