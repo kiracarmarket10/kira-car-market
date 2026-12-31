@@ -67,9 +67,19 @@ if (carEl("authForm")) {
     });
   };
 }
-
 function compressCarFile(file, maxWidth = 800, quality = 0.7) {
   return new Promise((resolve, reject) => {
+    const isHeic =
+      file.type === "image/heic" ||
+      file.type === "image/heif" ||
+      /\.heic$/i.test(file.name  "") 
+      /\.heif$/i.test(file.name || "");
+
+    if (isHeic) {
+      reject(new Error("HEIC ፎቶ አይደገፍም። እባክዎ JPG ወይም PNG ፎቶ ይምረጡ።"));
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (ev) => {
       const img = new Image();
@@ -86,10 +96,10 @@ function compressCarFile(file, maxWidth = 800, quality = 0.7) {
         canvas.getContext("2d").drawImage(img, 0, 0, w, h);
         resolve(canvas.toDataURL("image/jpeg", quality));
       };
-      img.onerror = reject;
+      img.onerror = () => reject(new Error("ፎቶውን ማንበብ አልተቻለም። ሌላ JPG/PNG ፎቶ ይሞክሩ።"));
       img.src = ev.target.result;
     };
-    reader.onerror = reject;
+    reader.onerror = () => reject(new Error("ፋይሉን ማንበብ አልተቻለም።"));
     reader.readAsDataURL(file);
   });
 }
