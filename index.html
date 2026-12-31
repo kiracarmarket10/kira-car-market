@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>የመኪና ገበያ - ኢትዮጵያ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="car.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">🚗 <span>የመኪና ገበያ</span></div>
+      <div class="nav-actions">
+        <button id="myCarsBtn" class="btn btn-outline hidden">የኔ መኪኖች</button>
+        <button id="addCarBtn" class="btn btn-primary hidden">+ መኪና ይሽጡ</button>
+        <span id="userGreeting" class="user-greeting hidden"></span>
+        <button id="loginBtn" class="btn btn-outline">ግባ / ተመዝገብ</button>
+        <button id="logoutBtn" class="btn btn-danger hidden">ውጣ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Search Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>የሚፈልጉትን መኪና በቀላሉ ያግኙ ወይም ይሽጡ</h1>
+      <p>በመላው ኢትዮጵያ የሚገኙ ገዢዎችን እና ሻጮችን የሚያገናኝ ዘመናዊ መድረክ</p>
+      
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="መኪና ይፈልጉ (ለምሳሌ፡ Corolla, RAV4, Hilux)...">
+        <select id="typeFilter">
+          <option value="all">ሁሉም አይነቶች</option>
+          <option value="ሴዳን">ሴዳን (Sedan)</option>
+          <option value="SUV">SUV / ጂፕ</option>
+          <option value="ፒካፕ">ፒካፕ (Pickup)</option>
+          <option value="ኤሌክትሪክ">ኤሌክትሪክ (EV)</option>
+        </select>
+        <select id="cityFilter">
+          <option value="all">ሁሉም ከተሞች</option>
+          <option value="አዲስ አበባ">አዲስ አበባ</option>
+          <option value="አዳማ">አዳማ</option>
+          <option value="ሃዋሳ">ሃዋሳ</option>
+          <option value="ባህር ዳር">ባህር ዳር</option>
+          <option value="ድሬዳዋ">ድሬዳዋ</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="section-header">
+      <h2 id="listTitle">የሚሸጡ መኪኖች</h2>
+      <button id="showAllBtn" class="btn btn-outline hidden">ሁሉንም አሳይ</button>
+    </div>
+    
+    <div id="carsGrid" class="cars-grid">
+      <!-- መኪኖች በ app.js እዚህ ይገባሉ -->
+    </div>
+  </main>
+
+  <!-- Login / Sign Up Modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" id="closeAuth">&times;</span>
+      <h2 id="authTitle">ግባ (Login)</h2>
+      <form id="authForm">
+        <div class="form-group hidden" id="nameGroup">
+          <label>ሙሉ ስም</label>
+          <input type="text" id="authName" placeholder="ለምሳሌ፡ አበበ ከበደ">
+        </div>
+        <div class="form-group">
+          <label>ኢሜይል</label>
+          <input type="email" id="authEmail" required placeholder="example@gmail.com">
+        </div>
+        <div class="form-group">
+          <label>የይለፍ ቃል</label>
+          <input type="password" id="authPassword" required placeholder="**">
+        </div>
+        <button type="submit" class="btn btn-primary full-width" id="authSubmitBtn">ግባ</button>
+      </form>
+      <p class="auth-switch">
+        <span id="authSwitchText">አካውንት የለህም?</span>
+        <a href="#" id="toggleAuthMode">ተመዝገብ</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Add Car Modal -->
+  <div id="addCarModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-btn" id="closeAddCar">&times;</span>
+      <h2>አዲስ መኪና መዝግብ</h2>
+      <form id="addCarForm">
+        <div class="form-group">
+          <label>የመኪናው ስም / ሞዴል</label>
+          <input type="text" id="carTitle" required placeholder="ለምሳሌ፡ Toyota Corolla 2022">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ዋጋ (ብር)</label>
+            <input type="number" id="carPrice" required placeholder="ለምሳሌ፡ 4500000">
+
+</div>
+          <div class="form-group">
+            <label>አይነት</label>
+            <select id="carType" required>
+              <option value="ሴዳን">ሴዳን</option>
+              <option value="SUV">SUV / ጂፕ</option>
+              <option value="ፒካፕ">ፒካፕ</option>
+              <option value="ኤሌክትሪክ">ኤሌክትሪክ</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ከተማ</label>
+            <select id="carCity" required>
+              <option value="አዲስ አበባ">አዲስ አበባ</option>
+              <option value="አዳማ">አዳማ</option>
+              <option value="ሃዋሳ">ሃዋሳ</option>
+              <option value="ባህር ዳር">ባህር ዳር</option>
+              <option value="ድሬዳዋ">ድሬዳዋ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ስልክ ቁጥር</label>
+            <input type="tel" id="carPhone" required placeholder="0911XXXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>የፎቶ ሊንክ (አማራጭ)</label>
+          <input type="url" id="carImage" placeholder="https://...">
+        </div>
+        <button type="submit" class="btn btn-primary full-width">መኪናውን መዝግብ</button>
+      </form>
+    </div>
+  </div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="car.js"></script>
+<script src="car.js"></script>
+</body>
+</html>
