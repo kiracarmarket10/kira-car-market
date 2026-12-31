@@ -72,8 +72,8 @@ function compressCarFile(file, maxWidth = 800, quality = 0.7) {
     const isHeic =
       file.type === "image/heic" ||
       file.type === "image/heif" ||
-     /\.heic$/i.test(file.name  "") 
-/\.heif$/i.test(file.name || "");
+     /\.heic$/i.test(file.name || "") || 
+     /\.heif$/i.test(file.name || "");
     if (isHeic) {
       reject(new Error("HEIC ፎቶ አይደገፍም። እባክዎ JPG ወይም PNG ፎቶ ይምረጡ።"));
       return;
