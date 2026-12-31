@@ -67,18 +67,32 @@ if (carEl("authForm")) {
     });
   };
 }
-function compressCarFile(file, maxWidth = 800, quality = 0.7) {
-  return new Promise((resolve, reject) => {
-const isHeic =
-      file.type === "image/heic" ||
-      file.type === "image/heif" ||
-      /\.heic$/i.test(file.name || "") ||
-      /\.heif$/i.test(file.name || "");
-    if (isHeic) {
-      reject(new Error("HEIC ፎቶ አይደገፍም። እባክዎ JPG ወይም PNG ፎቶ ይምረጡ።"));
-      return;
-    }
+async function compressCarFile(file, maxWidth = 800, quality = 0.7) {
+  let workingFile = file;
 
+  const isHeic =
+    file.type === "image/heic" ||
+    file.type === "image/heif" ||
+    /\.heic$/i.test(file.name || "") ||
+    /\.heif$/i.test(file.name || "");
+
+  if (isHeic) {
+    if (typeof heic2any === "function") {
+      const converted = await heic2any({
+        blob: file,
+        toType: "image/jpeg",
+        quality: 0.85
+      });
+      const blob = Array.isArray(converted) ? converted[0] : converted;
+      workingFile = new File([blob], (file.name || "photo").replace(/\.(heic|heif)$/i, ".jpg"), {
+        type: "image/jpeg"
+      });
+    } else {
+      throw new Error("HEIC ፎቶን ለመቀየር library አልተጫነም። JPG ወይም PNG ይጠቀሙ።");
+    }
+  }
+
+  return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (ev) => {
       const img = new Image();
@@ -92,14 +106,17 @@ const isHeic =
         }
         canvas.width = w;
         canvas.height = h;
-        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
         resolve(canvas.toDataURL("image/jpeg", quality));
       };
-      img.onerror = () => reject(new Error("ፎቶውን ማንበብ አልተቻለም። ሌላ JPG/PNG ፎቶ ይሞክሩ።"));
+      img.onerror = () => reject(new Error("ፎቶውን ማንበብ አልተቻለም።"));
       img.src = ev.target.result;
     };
     reader.onerror = () => reject(new Error("ፋይሉን ማንበብ አልተቻለም።"));
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(workingFile);
+  });
+}
   });
 }
 
