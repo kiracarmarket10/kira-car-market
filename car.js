@@ -68,22 +68,65 @@ if (carEl("authForm")) {
   };
 }
 
+function compressCarFile(file, maxWidth = 800, quality = 0.7) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 if (carEl("addCarForm")) {
-  carEl("addCarForm").onsubmit = function(e) {
+  carEl("addCarForm").onsubmit = async function (e) {
     e.preventDefault();
-    if (!carUser) return alert("መጀመሪያ ይግቡ");
-    carDb.collection("cars").add({
-      title: carEl("carTitle").value.trim(),
-      price: Number(carEl("carPrice").value),
-      type: carEl("carType").value,
-      city: carEl("carCity").value,
-      phone: carEl("carPhone").value.trim(),
-      image: carEl("carImage").value.trim() || "https://via.placeholder.com/600x400",
-      ownerUid: carUser.uid,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(function() {
+    if (!carUser) return alert("እባክዎ መጀመሪያ ይግቡ።");
+
+    try {
+      const fileInput = carEl("carImageFile");
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+      let imageData = "https://via.placeholder.com/600x400";
+
+      if (file) {
+        imageData = await compressCarFile(file);
+      }
+
+      await carOb.collection("cars").add({
+        title: carEl("carTitle").value.trim(),
+        price: Number(carEl("carPrice").value),
+        type: carEl("carType").value,
+        city: carEl("carCity").value,
+        phone: carEl("carPhone").value.trim(),
+        image: imageData,
+        ownerUid: carUser.uid,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
       carHide(carEl("addCarModal"), true);
       e.target.reset();
-    });
+      if (carEl("carImagePreview")) {
+        carEl("carImagePreview").style.display = "none";
+      }
+      alert("መኪናው በትክክል ተመዝግቧል!");
+    } catch (err) {
+      alert("መመዝገብ አልተሳካም፡ " + (err.message || err));
+    }
   };
 }
