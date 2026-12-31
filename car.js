@@ -116,9 +116,7 @@ async function compressCarFile(file, maxWidth = 800, quality = 0.7) {
     reader.onerror = () => reject(new Error("ፋይሉን ማንበብ አልተቻለም።"));
     reader.readAsDataURL(workingFile);
   });
-}
-  });
-}
+
 
 if (carEl("addCarForm")) {
   carEl("addCarForm").onsubmit = async function (e) {
