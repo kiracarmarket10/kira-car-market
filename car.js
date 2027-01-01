@@ -148,7 +148,7 @@ if (carEl("addCarForm")) {
       }
       alert("መኪናው በትክክል ተመዝግቧል!");
     } catch (err) {
-      const msg = err && err.message ? err.message : String(err);
-      alert("መመዝገብ አልተሳካም፡ " + msg);
-    }
-  };
+    const msg = err && err.message ? err.message : String(err);
+    alert("መመዝገብ አልተሳካም፡ " + msg);
+  }
+};
