@@ -1,12 +1,14 @@
 if (!firebase.apps.length) {
   firebase.initializeApp({
-    apiKey: "AIzaSyAg660FD8Ez6MKVuSO1AZa1ZKS3IhRCvFE",
+    apiKey: "AIzaSyAg660FD8Ez6MKVuS01AZa1ZKS3IhRCvFE",
     authDomain: "eagle-car-market.firebaseapp.com",
     projectId: "eagle-car-market",
-    appId: "1:964056290560:web:91e26ee3ef3420291f0fe5"
+    storageBucket: "eagle-car-market.firebasestorage.app",
+    messagingSenderId: "964056290560",
+    appId: "1:964056290560:web:194c5703e6be8e2b1f0fe5",
+    measurementId: "G-QWSBTMX7BY"
   });
 }
-
 var carAuth = firebase.auth();
 var carDb = firebase.firestore();
 var carUser = null;
