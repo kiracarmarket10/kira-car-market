@@ -152,4 +152,4 @@ if (carEl("addCarForm")) {
       alert("መመዝገብ አልተሳካም፡ " + msg);
     }
   };
-}
+
