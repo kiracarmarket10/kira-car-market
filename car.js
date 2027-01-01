@@ -1,6 +1,6 @@
 if (!firebase.apps.length) {
   firebase.initializeApp({
-    apiKey: "AIzaSyAg660FD8Ez6MKVuSO1AZa1ZKS3IhRCvfE",
+    apiKey: "AIzaSyAg660FD8Ez6MKVuSO1AZa1ZKS3IhRCvFE",
     authDomain: "eagle-car-market.firebaseapp.com",
     projectId: "eagle-car-market",
     appId: "1:964056290560:web:91e26ee3ef3420291f0fe5"
@@ -28,7 +28,7 @@ carAuth.onAuthStateChanged(function(u) {
     carHide(carEl(id), !u);
   });
   if (u && carEl("userGreeting")) {
-    carEl("userGreeting").textContent = "ሰላም፣ " + (u.displayName || u.email);
+    carEl("userGreeting").textContent = "ሰላም፡ " + (u.displayName || u.email);
   }
 });
 
@@ -67,6 +67,7 @@ if (carEl("authForm")) {
     });
   };
 }
+
 async function compressCarFile(file, maxWidth = 800, quality = 0.7) {
   let workingFile = file;
 
@@ -116,8 +117,10 @@ async function compressCarFile(file, maxWidth = 800, quality = 0.7) {
     reader.onerror = () => reject(new Error("ፋይሉን ማንበብ አልተቻለም።"));
     reader.readAsDataURL(workingFile);
   });
+}
+
 if (carEl("addCarForm")) {
-  carEl("addCarForm").onsubmit = async function (e) {
+  carEl("addCarForm").onsubmit = async function(e) {
     e.preventDefault();
     if (!carUser) return alert("እባክዎ መጀመሪያ ይግቡ።");
 
@@ -130,7 +133,7 @@ if (carEl("addCarForm")) {
         imageData = await compressCarFile(file);
       }
 
-      await carOb.collection("cars").add({
+      await carDb.collection("cars").add({
         title: carEl("carTitle").value.trim(),
         price: Number(carEl("carPrice").value),
         type: carEl("carType").value,
@@ -148,7 +151,8 @@ if (carEl("addCarForm")) {
       }
       alert("መኪናው በትክክል ተመዝግቧል!");
     } catch (err) {
-    const msg = err && err.message ? err.message : String(err);
-    alert("መመዝገብ አልተሳካም፡ " + msg);
-  }
-};
+      const msg = err && err.message ? err.message : String(err);
+      alert("መመዝገብ አልተሳካም፡ " + msg);
+    }
+  };
+}
