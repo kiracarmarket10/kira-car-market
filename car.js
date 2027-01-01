@@ -12,8 +12,8 @@ const firebaseConfig = {
   projectId: "eagle-car-market",
   storageBucket: "eagle-car-market.firebasestorage.app",
   messagingSenderId: "964056290560",
-  appId: "1:964056290560:web:194c5703e6be8e2b1f0fe5",
-  measurementId: "G-0WS8TMX78Y"
+  appId: "1:964056290560:web:91e26ee3ef3420291f0fe5",
+  measurementId: "G-GW7WNB0CKC"
 };
 
 // Initialize Firebase
